@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-org-worldbank-api-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiOrgWorldbankApi",
+  "ontologySha256": "3b78eb9c07ef44a65976041d32434cdbe6d61fc558be809c0e65a3f8f57b484e",
+  "ontologyMetadataSha256": "f022e3f81251e18453f680deb271683ed36165134a9810731ed18f936ed4e94b",
+  "sdkTreeSha256": "6a2868f1afeb5496509e86add9902a63562a1285f008fa37a49fa2100f1e74e2",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "396af81eb2559d9f7d7c7f87ce68b03c9e72c7fd840d266e31569d356c64d3f7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1d4d0ce1ff8adf60e3c858a76ef192b4c11175bc8d9ad237e829e54b5533d041"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "730ff99af50dacb11ca0081a155cdcdd6827d463f0b47a4519ab32af8a85cadc"
+    },
+    {
+      "path": "sdk/ontology/actions/computeEnergyTransitionMetric.ts",
+      "sha256": "125deb4c15cbf230305cdba85015533c4035e7c6f7a6ee2dd8acb967031568a3"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestWdiSnapshot.ts",
+      "sha256": "b6cacf4fd7ad079773e213fc191b5f95b43606592dcd0dbd8da7f16e224cc672"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteSeriesFile.ts",
+      "sha256": "dbb2c4660a06c9b56ebd7fb364b5eb0ff8fe23aca945a2f82f0ec78e4afce272"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWdiIndicator.ts",
+      "sha256": "ec2fe0d9aaa2f5e42d9ac5c1cbe51b1a75c57359f4e6380c690347a453f49adb"
+    },
+    {
+      "path": "sdk/ontology/actions/verifySourceCatalogEntry.ts",
+      "sha256": "a37bbda229520abe95f7873b3fee43823f2186be97ccb3ce85dad270543bd749"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d1ef5eae3316956129ec8dae67b2dca805f7eb38f14884fa9da772fb63661f92"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fe98aab18ea7feaee9ceecc40838f32844f068a6f711f984efa174e0675be424"
+    },
+    {
+      "path": "sdk/ontology/objects/EnergyTransitionMetric.ts",
+      "sha256": "b3025b787dbb50bc61f9da3a14ece71a583f0ed7c0f08d9dafe941286d762e33"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceCatalogEntry.ts",
+      "sha256": "35230dacc9c8f412873bba7dadc78fa2a38645e6030628d1c5e0bfc4374569f3"
+    },
+    {
+      "path": "sdk/ontology/objects/WdiIndicator.ts",
+      "sha256": "b9331508bdb4fc572ca2a20f7a5a5c58366f8a22fc0b4184d200b5443612e55c"
+    },
+    {
+      "path": "sdk/ontology/objects/WdiSeriesFile.ts",
+      "sha256": "e4ab2c8f09e6f1f32914bde97710b09f458814eab78fbb84b4d0c860d786e9b8"
+    },
+    {
+      "path": "sdk/ontology/objects/WdiSnapshot.ts",
+      "sha256": "fe08f84f016292341964cbf1452713a7f02ae81f5cc2c99082b48db49104926e"
+    },
+    {
+      "path": "sdk/ontology/objects/YataverseReceipt.ts",
+      "sha256": "cf4696991455968f47a4e16932d490e237ce94cc69e27142b8b994445f60ec92"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

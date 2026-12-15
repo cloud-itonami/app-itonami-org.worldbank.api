@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-org.worldbank.api
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.worldbankwdiindicatorregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-org.worldbank.api")
+  (:iri-base "https://itonami.cloud/ns/worldbank-wdi-indicator-registry#")
+
+  (class :worldbank-wdi-indicator-registry/WdiIndicator
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/indicatorCode :worldbank-wdi-indicator-registry/indicatorTitle :worldbank-wdi-indicator-registry/categoryGroup :worldbank-wdi-indicator-registry/unitOfMeasure :worldbank-wdi-indicator-registry/isEnergyRelated :worldbank-wdi-indicator-registry/firstObservationYear])
+    (:invariant "indicatorCode must match pattern [A-Z]{2}'.[A-Z]{2}'.[A-Z]{2}'.[A-Z]{2} and never change after registration.")
+    (:meaning "Ensures each WDI indicator code is unique and immutable once registered."))
+
+  (class :worldbank-wdi-indicator-registry/SourceCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/catalogType :worldbank-wdi-indicator-registry/filePath :worldbank-wdi-indicator-registry/sha256Checksum :worldbank-wdi-indicator-registry/observationYear :worldbank-wdi-indicator-registry/apiEndpoint :worldbank-wdi-indicator-registry/ingestedAt])
+    (:invariant "sha256Checksum must be a 64-character lowercase hex string and match the file content hash.")
+    (:meaning "Guarantees that every catalog entry has a valid SHA-256 checksum matching its stored file."))
+
+  (class :worldbank-wdi-indicator-registry/WdiSnapshot
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/snapshotYear :worldbank-wdi-indicator-registry/snapshotDate :worldbank-wdi-indicator-registry/countryCount :worldbank-wdi-indicator-registry/isDiffFile :worldbank-wdi-indicator-registry/responseStatus])
+    (:invariant "snapshotYear must be >= firstObservationYear and <= latestObservationYear of the linked WdiIndicator.")
+    (:meaning "Enforces that snapshot years fall within the indicator's observation range."))
+
+  (class :worldbank-wdi-indicator-registry/WdiSeriesFile
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/seriesSlug :worldbank-wdi-indicator-registry/startYear :worldbank-wdi-indicator-registry/endYear :worldbank-wdi-indicator-registry/observationCount :worldbank-wdi-indicator-registry/isSinglePage])
+    (:invariant "Every WdiSnapshot must have at least one YataverseReceipt with a matching contentHash.")
+    (:meaning "Maintains content-addressable integrity by linking snapshots to their yataverse receipts."))
+
+  (class :worldbank-wdi-indicator-registry/YataverseReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/receiptPath :worldbank-wdi-indicator-registry/sourceFileRef :worldbank-wdi-indicator-registry/contentHash :worldbank-wdi-indicator-registry/storedAt :worldbank-wdi-indicator-registry/isVerified])
+    (:invariant "renewableShareValue + fossilShareValue + nuclearShareValue must sum to <= 100.0 for any single computation.")
+    (:meaning "Ensures energy transition metrics are computed only from verified, linked indicators."))
+
+  (class :worldbank-wdi-indicator-registry/EnergyTransitionMetric
+    (:extends [:kotoba/Resource])
+    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
+    (:primary-key :worldbank-wdi-indicator-registry/entityId)
+    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/metricName :worldbank-wdi-indicator-registry/renewableShareValue :worldbank-wdi-indicator-registry/fossilShareValue :worldbank-wdi-indicator-registry/nuclearShareValue :worldbank-wdi-indicator-registry/gdpPerCapitaValue :worldbank-wdi-indicator-registry/computedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A derived metric tracking energy transition progress across countries using WDI indicators."))
+
+  (relation :worldbank-wdi-indicator-registry/indicatorHasCatalogEntry
+    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
+    (:to :worldbank-wdi-indicator-registry/SourceCatalogEntry)
+    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+
+  (relation :worldbank-wdi-indicator-registry/catalogEntryCoversSnapshot
+    (:from :worldbank-wdi-indicator-registry/SourceCatalogEntry)
+    (:to :worldbank-wdi-indicator-registry/WdiSnapshot)
+    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+
+  (relation :worldbank-wdi-indicator-registry/indicatorHasSeriesFile
+    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
+    (:to :worldbank-wdi-indicator-registry/WdiSeriesFile)
+    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+
+  (relation :worldbank-wdi-indicator-registry/snapshotHasYataverseReceipt
+    (:from :worldbank-wdi-indicator-registry/WdiSnapshot)
+    (:to :worldbank-wdi-indicator-registry/YataverseReceipt)
+    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+
+  (relation :worldbank-wdi-indicator-registry/indicatorFeedsEnergyMetric
+    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
+    (:to :worldbank-wdi-indicator-registry/EnergyTransitionMetric)
+    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+
+  (action :worldbank-wdi-indicator-registry/register-wdi-indicator
+    (:target :worldbank-wdi-indicator-registry/WdiIndicator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new WDI indicator code and metadata into the ontology from the source catalog."))
+
+  (action :worldbank-wdi-indicator-registry/verify-source-catalog-entry
+    (:target :worldbank-wdi-indicator-registry/SourceCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file."))
+
+  (action :worldbank-wdi-indicator-registry/ingest-wdi-snapshot
+    (:target :worldbank-wdi-indicator-registry/WdiSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new single-year WDI snapshot file and link it to its catalog entry."))
+
+  (action :worldbank-wdi-indicator-registry/promote-series-file
+    (:target :worldbank-wdi-indicator-registry/WdiSeriesFile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a time-series file as the canonical multi-year source for an indicator."))
+
+  (action :worldbank-wdi-indicator-registry/compute-energy-transition-metric
+    (:target :worldbank-wdi-indicator-registry/EnergyTransitionMetric)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive an energy transition metric from linked WDI indicators and snapshot data."))
+
+)
