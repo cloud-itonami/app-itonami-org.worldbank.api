@@ -1,9 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
+import type { WdiSnapshot } from './WdiSnapshot.js';
 import type { WdiSeriesFile } from './WdiSeriesFile.js';
+import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
 import type { EnergyTransitionMetric } from './EnergyTransitionMetric.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +22,45 @@ import type {
 
 export namespace WdiIndicator {
   export type PropertyKeys =
-    | 'categoryGroup'
+    | 'canonicalTargetId'
+    | 'catalogEntry'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'firstObservationYear'
     | 'governanceStatus'
     | 'indicatorCode'
     | 'indicatorTitle'
-    | 'isEnergyRelated'
-    | 'unitOfMeasure'
+    | 'isActive'
+    | 'latestAvailableYear'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntries: SourceCatalogEntry.ObjectSet;
-    readonly contributingIndicators: EnergyTransitionMetric.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly catalogEntries: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly derivedMetrics: $SingleLinkAccessor<EnergyTransitionMetric>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly seriesFiles: WdiSeriesFile.ObjectSet;
+    readonly snapshots: WdiSnapshot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryGroup'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryGroup: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogEntry'
+     */
+    readonly catalogEntry: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,12 +88,6 @@ export namespace WdiIndicator {
     /**
      *   property status: active
      *
-     *   display name: 'FirstObservationYear'
-     */
-    readonly firstObservationYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -97,15 +106,33 @@ export namespace WdiIndicator {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnergyRelated'
+     *   display name: 'IsActive'
      */
-    readonly isEnergyRelated: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'LatestAvailableYear'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly latestAvailableYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +175,7 @@ export interface WdiIndicator extends $ObjectTypeDefinition {
     strictProps: WdiIndicator.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WdiIndicator';
-    description: 'A single World Development Indicator tracked by the API, identified by its official indicator code.';
+    description: 'A World Bank WDI indicator code and its metadata, registered in the source catalog for energy-transition tracking.';
     displayName: 'WDI Indicator';
     icon: {
       type: 'blueprint';
@@ -157,15 +184,18 @@ export interface WdiIndicator extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntries: $ObjectMetadata.Link<SourceCatalogEntry, true>;
-      contributingIndicators: $ObjectMetadata.Link<EnergyTransitionMetric, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      catalogEntries: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      derivedMetrics: $ObjectMetadata.Link<EnergyTransitionMetric, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       seriesFiles: $ObjectMetadata.Link<WdiSeriesFile, true>;
+      snapshots: $ObjectMetadata.Link<WdiSnapshot, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +204,15 @@ export interface WdiIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryGroup'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryGroup: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogEntry'
+       */
+      catalogEntry: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,12 +240,6 @@ export interface WdiIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FirstObservationYear'
-       */
-      firstObservationYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -228,15 +258,33 @@ export interface WdiIndicator extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnergyRelated'
+       *   display name: 'IsActive'
        */
-      isEnergyRelated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'LatestAvailableYear'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      latestAvailableYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

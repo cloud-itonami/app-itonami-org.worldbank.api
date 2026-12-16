@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteSeriesFile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +32,7 @@ export namespace promoteSeriesFile {
     endYear: {
       displayName: 'EndYear';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     entityId: {
@@ -41,28 +47,46 @@ export namespace promoteSeriesFile {
       nullable: false;
       type: 'string';
     };
+    fileName: {
+      displayName: 'FileName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isSinglePage: {
-      displayName: 'IsSinglePage';
+    indicatorCode: {
+      displayName: 'IndicatorCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isPromoted: {
+      displayName: 'IsPromoted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    observationCount: {
-      displayName: 'ObservationCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    seriesSlug: {
-      displayName: 'SeriesSlug';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     startYear: {
@@ -86,26 +110,34 @@ export namespace promoteSeriesFile {
   };
 
   /**
-   * Mark a time-series file as the canonical multi-year source for an indicator.
+   * Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endYear: ActionParam.PrimitiveType<'integer'>;
+    readonly endYear?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fileName: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSinglePage?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly indicatorCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isPromoted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly seriesSlug: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startYear: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +149,7 @@ export namespace promoteSeriesFile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a time-series file as the canonical multi-year source for an indicator.
+     * Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteSeriesFile.Params,
@@ -132,21 +164,25 @@ export namespace promoteSeriesFile {
 }
 
 /**
- * Mark a time-series file as the canonical multi-year source for an indicator.
+ * Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} endYear
+ * @param {ActionParam.PrimitiveType<"integer">} [endYear]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fileName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSinglePage]
- * @param {ActionParam.PrimitiveType<"integer">} [observationCount]
- * @param {ActionParam.PrimitiveType<"string">} seriesSlug
+ * @param {ActionParam.PrimitiveType<"string">} indicatorCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPromoted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sha256Digest]
  * @param {ActionParam.PrimitiveType<"integer">} startYear
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace promoteSeriesFile {
 export interface promoteSeriesFile extends ActionDefinition<promoteSeriesFile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteSeriesFile';
-    description: 'Mark a time-series file as the canonical multi-year source for an indicator.';
+    description: 'Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.';
     displayName: 'Promote Series File';
     modifiedEntities: {
       WdiSeriesFile: {

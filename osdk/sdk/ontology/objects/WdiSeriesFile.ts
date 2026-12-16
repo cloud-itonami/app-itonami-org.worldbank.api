@@ -17,15 +17,19 @@ import type {
 
 export namespace WdiSeriesFile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endYear'
     | 'entityId'
     | 'executionMode'
+    | 'fileName'
     | 'governanceStatus'
-    | 'isSinglePage'
-    | 'observationCount'
-    | 'seriesSlug'
+    | 'indicatorCode'
+    | 'isPromoted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'startYear'
     | 'updatedAt'
     | 'validationDigest';
@@ -35,6 +39,12 @@ export namespace WdiSeriesFile {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +78,45 @@ export namespace WdiSeriesFile {
     /**
      *   property status: active
      *
+     *   display name: 'FileName'
+     */
+    readonly fileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSinglePage'
+     *   display name: 'IndicatorCode'
      */
-    readonly isSinglePage: $PropType['boolean'] | undefined;
+    readonly indicatorCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationCount'
+     *   display name: 'IsPromoted'
      */
-    readonly observationCount: $PropType['integer'] | undefined;
+    readonly isPromoted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeriesSlug'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly seriesSlug: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface WdiSeriesFile extends $ObjectTypeDefinition {
     strictProps: WdiSeriesFile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WdiSeriesFile';
-    description: 'A time-series file under raw/wdi-series/ containing multi-year data for one indicator from 2000 to 2023.';
+    description: 'A time-series file covering 2000-2023 for a single WDI indicator, stored in raw/wdi-series/.';
     displayName: 'WDI Series File';
     icon: {
       type: 'blueprint';
@@ -146,10 +174,10 @@ export interface WdiSeriesFile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       indicator: $ObjectMetadata.Link<WdiIndicator, false>;
@@ -158,6 +186,12 @@ export interface WdiSeriesFile extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +225,45 @@ export interface WdiSeriesFile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FileName'
+       */
+      fileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSinglePage'
+       *   display name: 'IndicatorCode'
        */
-      isSinglePage: $PropertyDef<'boolean', 'nullable', 'single'>;
+      indicatorCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationCount'
+       *   display name: 'IsPromoted'
        */
-      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      isPromoted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeriesSlug'
+       *   display name: 'OntologyVerificationState'
        */
-      seriesSlug: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

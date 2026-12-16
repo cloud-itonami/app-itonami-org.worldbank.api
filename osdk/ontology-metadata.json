@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-energy-transition-metric": {
       "apiName": "compute-energy-transition-metric",
-      "description": "Derive an energy transition metric from linked WDI indicators and snapshot data.",
+      "description": "Compute an energy transition metric from linked WDI indicators, producing a final or provisional assessment value.",
       "displayName": "Compute Energy Transition Metric",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computationDate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComputationDate",
+          "required": true,
+          "typeClasses": []
+        },
         "computedAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,24 +92,6 @@
             }
           }
         },
-        "fossilShareValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FossilShareValue",
-          "required": true,
-          "typeClasses": []
-        },
-        "gdpPerCapitaValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "GdpPerCapitaValue",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,6 +127,15 @@
             }
           }
         },
+        "isFinal": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinal",
+          "required": false,
+          "typeClasses": []
+        },
         "metricName": {
           "dataType": {
             "type": "string"
@@ -136,22 +145,40 @@
           "required": true,
           "typeClasses": []
         },
-        "nuclearShareValue": {
+        "metricValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NuclearShareValue",
+          "displayName": "MetricValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "renewableShareValue": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RenewableShareValue",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceIndicators": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceIndicators",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +205,7 @@
     },
     "ingest-wdi-snapshot": {
       "apiName": "ingest-wdi-snapshot",
-      "description": "Record a new single-year WDI snapshot file and link it to its catalog entry.",
+      "description": "Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.",
       "displayName": "Ingest WDI Snapshot",
       "operations": [
         {
@@ -187,13 +214,22 @@
         }
       ],
       "parameters": {
-        "countryCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CountryCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capturedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CapturedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,39 +321,66 @@
             }
           }
         },
-        "isDiffFile": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDiffFile",
-          "required": false,
-          "typeClasses": []
-        },
-        "responseStatus": {
+        "indicatorCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResponseStatus",
+          "displayName": "IndicatorCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "observationYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ObservationYear",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Digest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Digest",
           "required": false,
           "typeClasses": []
         },
         "snapshotDate": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
           "displayName": "SnapshotDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "snapshotYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SnapshotYear",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +408,7 @@
     },
     "promote-series-file": {
       "apiName": "promote-series-file",
-      "description": "Mark a time-series file as the canonical multi-year source for an indicator.",
+      "description": "Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.",
       "displayName": "Promote Series File",
       "operations": [
         {
@@ -354,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,7 +450,7 @@
           },
           "description": "",
           "displayName": "EndYear",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -417,6 +489,15 @@
             }
           }
         },
+        "fileName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FileName",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -452,31 +533,49 @@
             }
           }
         },
-        "isSinglePage": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSinglePage",
-          "required": false,
-          "typeClasses": []
-        },
-        "observationCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ObservationCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "seriesSlug": {
+        "indicatorCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeriesSlug",
+          "displayName": "IndicatorCode",
           "required": true,
+          "typeClasses": []
+        },
+        "isPromoted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPromoted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Digest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Digest",
+          "required": false,
           "typeClasses": []
         },
         "startYear": {
@@ -512,7 +611,7 @@
     },
     "register-wdi-indicator": {
       "apiName": "register-wdi-indicator",
-      "description": "Register a new WDI indicator code and metadata into the ontology from the source catalog.",
+      "description": "Register a new WDI indicator code and metadata into the source catalog for energy-transition tracking.",
       "displayName": "Register WDI Indicator",
       "operations": [
         {
@@ -521,12 +620,21 @@
         }
       ],
       "parameters": {
-        "categoryGroup": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CategoryGroup",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogEntry": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogEntry",
           "required": true,
           "typeClasses": []
         },
@@ -583,15 +691,6 @@
               }
             }
           }
-        },
-        "firstObservationYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FirstObservationYear",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -646,21 +745,48 @@
           "required": true,
           "typeClasses": []
         },
-        "isEnergyRelated": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnergyRelated",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "unitOfMeasure": {
+        "latestAvailableYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "LatestAvailableYear",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "UnitOfMeasure",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -688,7 +814,7 @@
     },
     "verify-source-catalog-entry": {
       "apiName": "verify-source-catalog-entry",
-      "description": "Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.",
+      "description": "Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.",
       "displayName": "Verify Source Catalog Entry",
       "operations": [
         {
@@ -697,22 +823,22 @@
         }
       ],
       "parameters": {
-        "apiEndpoint": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApiEndpoint",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "catalogType": {
+        "catalogSection": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalogType",
-          "required": true,
+          "displayName": "CatalogSection",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -769,15 +895,6 @@
             }
           }
         },
-        "filePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FilePath",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -813,12 +930,21 @@
             }
           }
         },
-        "ingestedAt": {
+        "indicatorCode": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IngestedAt",
+          "displayName": "IndicatorCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
           "required": false,
           "typeClasses": []
         },
@@ -828,15 +954,33 @@
           },
           "description": "",
           "displayName": "ObservationYear",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "sha256Checksum": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Sha256Checksum",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Digest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Digest",
           "required": true,
           "typeClasses": []
         },
@@ -857,6 +1001,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-source-catalog-entry",
@@ -865,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-org.worldbank.api under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EnergyTransitionMetric": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1129,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "metric",
-          "cardinality": "ONE",
-          "displayName": "metric",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WdiIndicator.indicator-feeds-energy-metric.EnergyTransitionMetric",
+          "apiName": "sourceIndicatorsViaMetricDerivedFromIndicators",
+          "cardinality": "MANY",
+          "displayName": "sourceIndicatorsViaMetricDerivedFromIndicators",
+          "linkTypeRid": "ri.EnergyTransitionMetric.metric-derived-from-indicators.WdiIndicator",
           "objectTypeApiName": "WdiIndicator",
           "status": "ACTIVE"
         }
@@ -997,7 +1141,7 @@
         "aliases": [],
         "apiName": "EnergyTransitionMetric",
         "datasources": [],
-        "description": "A derived metric tracking energy transition progress across countries using WDI indicators.",
+        "description": "A computed metric derived from multiple WDI indicators to assess energy transition progress across countries.",
         "displayName": "Energy Transition Metric",
         "icon": {
           "color": "#2D72D2",
@@ -1007,6 +1151,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnergyTransitionMetric.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "computationDate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComputationDate",
+            "rid": "ri.EnergyTransitionMetric.computationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "computedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1067,36 +1235,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fossilShareValue": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FossilShareValue",
-            "rid": "ri.EnergyTransitionMetric.fossilShareValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gdpPerCapitaValue": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "GdpPerCapitaValue",
-            "rid": "ri.EnergyTransitionMetric.gdpPerCapitaValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.EnergyTransitionMetric.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFinal": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFinal",
+            "rid": "ri.EnergyTransitionMetric.isFinal",
             "status": {
               "type": "active"
             },
@@ -1115,24 +1271,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nuclearShareValue": {
+          "metricValue": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NuclearShareValue",
-            "rid": "ri.EnergyTransitionMetric.nuclearShareValue",
+            "displayName": "MetricValue",
+            "rid": "ri.EnergyTransitionMetric.metricValue",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renewableShareValue": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "RenewableShareValue",
-            "rid": "ri.EnergyTransitionMetric.renewableShareValue",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnergyTransitionMetric.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnergyTransitionMetric.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceIndicators": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceIndicators",
+            "rid": "ri.EnergyTransitionMetric.sourceIndicators",
             "status": {
               "type": "active"
             },
@@ -1173,7 +1353,7 @@
     "SourceCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1182,20 +1362,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "indicator",
-          "cardinality": "ONE",
-          "displayName": "indicator",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WdiIndicator.indicator-has-catalog-entry.SourceCatalogEntry",
-          "objectTypeApiName": "WdiIndicator",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "snapshots",
+          "apiName": "referencedIndicators",
           "cardinality": "MANY",
-          "displayName": "snapshots",
-          "linkTypeRid": "ri.SourceCatalogEntry.catalog-entry-covers-snapshot.WdiSnapshot",
-          "objectTypeApiName": "WdiSnapshot",
+          "displayName": "referencedIndicators",
+          "linkTypeRid": "ri.SourceCatalogEntry.catalog-entry-references-indicator.WdiIndicator",
+          "objectTypeApiName": "WdiIndicator",
           "status": "ACTIVE"
         }
       ],
@@ -1203,7 +1374,7 @@
         "aliases": [],
         "apiName": "SourceCatalogEntry",
         "datasources": [],
-        "description": "A row in raw/source-catalog.edn recording indicator code, observation year, and SHA-256 checksum for a stored file.",
+        "description": "A row in raw/source-catalog.edn recording indicator codes, observation years, and SHA-256 digests for provenance tracking.",
         "displayName": "Source Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1213,24 +1384,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "apiEndpoint": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApiEndpoint",
-            "rid": "ri.SourceCatalogEntry.apiEndpoint",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceCatalogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "catalogType": {
+          "catalogSection": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogType",
-            "rid": "ri.SourceCatalogEntry.catalogType",
+            "displayName": "CatalogSection",
+            "rid": "ri.SourceCatalogEntry.catalogSection",
             "status": {
               "type": "active"
             },
@@ -1285,18 +1456,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FilePath",
-            "rid": "ri.SourceCatalogEntry.filePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1309,12 +1468,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestedAt": {
+          "indicatorCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IngestedAt",
-            "rid": "ri.SourceCatalogEntry.ingestedAt",
+            "displayName": "IndicatorCode",
+            "rid": "ri.SourceCatalogEntry.indicatorCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.SourceCatalogEntry.isVerified",
             "status": {
               "type": "active"
             },
@@ -1333,12 +1504,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sha256Checksum": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Sha256Checksum",
-            "rid": "ri.SourceCatalogEntry.sha256Checksum",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceCatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceCatalogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.SourceCatalogEntry.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1368,6 +1563,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.SourceCatalogEntry.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SourceCatalogEntry",
@@ -1379,7 +1586,7 @@
     "WdiIndicator": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1388,11 +1595,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogEntries",
+          "apiName": "snapshots",
           "cardinality": "MANY",
-          "displayName": "catalogEntries",
-          "linkTypeRid": "ri.WdiIndicator.indicator-has-catalog-entry.SourceCatalogEntry",
-          "objectTypeApiName": "SourceCatalogEntry",
+          "displayName": "snapshots",
+          "linkTypeRid": "ri.WdiIndicator.indicator-has-snapshot.WdiSnapshot",
+          "objectTypeApiName": "WdiSnapshot",
           "status": "ACTIVE"
         },
         {
@@ -1404,11 +1611,39 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "contributingIndicators",
-          "cardinality": "MANY",
-          "displayName": "contributingIndicators",
-          "linkTypeRid": "ri.WdiIndicator.indicator-feeds-energy-metric.EnergyTransitionMetric",
+          "apiName": "catalogEntries",
+          "cardinality": "ONE",
+          "displayName": "catalogEntries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SourceCatalogEntry.catalog-entry-references-indicator.WdiIndicator",
+          "objectTypeApiName": "SourceCatalogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "derivedMetrics",
+          "cardinality": "ONE",
+          "displayName": "derivedMetrics",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EnergyTransitionMetric.metric-derived-from-indicators.WdiIndicator",
           "objectTypeApiName": "EnergyTransitionMetric",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wdi-energy-snapshot-to-repository-anchor.WdiIndicator",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wdi-energy-snapshot-to-canonical-parent.WdiIndicator",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1416,7 +1651,7 @@
         "aliases": [],
         "apiName": "WdiIndicator",
         "datasources": [],
-        "description": "A single World Development Indicator tracked by the API, identified by its official indicator code.",
+        "description": "A World Bank WDI indicator code and its metadata, registered in the source catalog for energy-transition tracking.",
         "displayName": "WDI Indicator",
         "icon": {
           "color": "#2D72D2",
@@ -1426,12 +1661,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "categoryGroup": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CategoryGroup",
-            "rid": "ri.WdiIndicator.categoryGroup",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WdiIndicator.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogEntry": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogEntry",
+            "rid": "ri.WdiIndicator.catalogEntry",
             "status": {
               "type": "active"
             },
@@ -1486,18 +1733,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "firstObservationYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FirstObservationYear",
-            "rid": "ri.WdiIndicator.firstObservationYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1534,24 +1769,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnergyRelated": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnergyRelated",
-            "rid": "ri.WdiIndicator.isEnergyRelated",
+            "displayName": "IsActive",
+            "rid": "ri.WdiIndicator.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitOfMeasure": {
+          "latestAvailableYear": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LatestAvailableYear",
+            "rid": "ri.WdiIndicator.latestAvailableYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UnitOfMeasure",
-            "rid": "ri.WdiIndicator.unitOfMeasure",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WdiIndicator.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.WdiIndicator.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WdiIndicator.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1592,7 +1863,7 @@
     "WdiSeriesFile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1614,7 +1885,7 @@
         "aliases": [],
         "apiName": "WdiSeriesFile",
         "datasources": [],
-        "description": "A time-series file under raw/wdi-series/ containing multi-year data for one indicator from 2000 to 2023.",
+        "description": "A time-series file covering 2000-2023 for a single WDI indicator, stored in raw/wdi-series/.",
         "displayName": "WDI Series File",
         "icon": {
           "color": "#2D72D2",
@@ -1624,6 +1895,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WdiSeriesFile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1684,6 +1967,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fileName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FileName",
+            "rid": "ri.WdiSeriesFile.fileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1696,36 +1991,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSinglePage": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsSinglePage",
-            "rid": "ri.WdiSeriesFile.isSinglePage",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "observationCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ObservationCount",
-            "rid": "ri.WdiSeriesFile.observationCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "seriesSlug": {
+          "indicatorCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeriesSlug",
-            "rid": "ri.WdiSeriesFile.seriesSlug",
+            "displayName": "IndicatorCode",
+            "rid": "ri.WdiSeriesFile.indicatorCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPromoted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPromoted",
+            "rid": "ri.WdiSeriesFile.isPromoted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WdiSeriesFile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WdiSeriesFile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.WdiSeriesFile.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1778,7 +2097,7 @@
     "WdiSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1787,12 +2106,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalogEntry",
+          "apiName": "indicator",
           "cardinality": "ONE",
-          "displayName": "catalogEntry",
+          "displayName": "indicator",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SourceCatalogEntry.catalog-entry-covers-snapshot.WdiSnapshot",
-          "objectTypeApiName": "SourceCatalogEntry",
+          "linkTypeRid": "ri.WdiIndicator.indicator-has-snapshot.WdiSnapshot",
+          "objectTypeApiName": "WdiIndicator",
           "status": "ACTIVE"
         },
         {
@@ -1808,7 +2127,7 @@
         "aliases": [],
         "apiName": "WdiSnapshot",
         "datasources": [],
-        "description": "A single-year snapshot file stored under raw/wdi/ containing API response data for one indicator.",
+        "description": "A single-year WDI data snapshot captured from the World Bank API for a specific indicator and year.",
         "displayName": "WDI Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1818,12 +2137,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "countryCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CountryCount",
-            "rid": "ri.WdiSnapshot.countryCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WdiSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capturedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CapturedAt",
+            "rid": "ri.WdiSnapshot.capturedAt",
             "status": {
               "type": "active"
             },
@@ -1890,24 +2221,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDiffFile": {
+          "indicatorCode": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDiffFile",
-            "rid": "ri.WdiSnapshot.isDiffFile",
+            "displayName": "IndicatorCode",
+            "rid": "ri.WdiSnapshot.indicatorCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "responseStatus": {
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.WdiSnapshot.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "observationYear": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ObservationYear",
+            "rid": "ri.WdiSnapshot.observationYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResponseStatus",
-            "rid": "ri.WdiSnapshot.responseStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WdiSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WdiSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.WdiSnapshot.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1916,22 +2295,10 @@
           },
           "snapshotDate": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
             "displayName": "SnapshotDate",
             "rid": "ri.WdiSnapshot.snapshotDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "snapshotYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "SnapshotYear",
-            "rid": "ri.WdiSnapshot.snapshotYear",
             "status": {
               "type": "active"
             },
@@ -1972,7 +2339,7 @@
     "YataverseReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1994,7 +2361,7 @@
         "aliases": [],
         "apiName": "YataverseReceipt",
         "datasources": [],
-        "description": "A receipt stored under storage/yataverse-receipts/ recording content-addressable storage metadata for a dataset file.",
+        "description": "A receipt from the Yataverse storage layer confirming content-addressable persistence of a raw file.",
         "displayName": "Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
@@ -2004,12 +2371,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "contentHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContentHash",
-            "rid": "ri.YataverseReceipt.contentHash",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YataverseReceipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentAddress",
+            "rid": "ri.YataverseReceipt.contentAddress",
             "status": {
               "type": "active"
             },
@@ -2076,36 +2455,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isStored": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.YataverseReceipt.isVerified",
+            "displayName": "IsStored",
+            "rid": "ri.YataverseReceipt.isStored",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptPath": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiptPath",
-            "rid": "ri.YataverseReceipt.receiptPath",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YataverseReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceFileRef": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceFileRef",
-            "rid": "ri.YataverseReceipt.sourceFileRef",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YataverseReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.YataverseReceipt.sha256Digest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePath",
+            "rid": "ri.YataverseReceipt.sourcePath",
             "status": {
               "type": "active"
             },
@@ -2154,54 +2557,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wdiEnergySnapshotGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "wdiEnergySnapshotGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.wdi-energy-snapshot-to-repository-anchor.WdiIndicator",
+          "objectTypeApiName": "WdiIndicator",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "wdiEnergySnapshotDomainItems",
+          "cardinality": "MANY",
+          "displayName": "wdiEnergySnapshotDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.wdi-energy-snapshot-to-canonical-parent.WdiIndicator",
+          "objectTypeApiName": "WdiIndicator",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOrgWorldbankApi",
-    "description": "Ontology for tracking World Development Indicators API snapshots, source catalog entries, and energy transition metrics stored in the cloud-itonami DataLad dataset.",
-    "displayName": "World Bank WDI Indicator Registry",
+    "description": "Ontology for preserving, cataloging, and governing World Bank World Development Indicators energy snapshots ingested via api.worldbank.org and tracked through DataLad datasets and Yataverse receipts.",
+    "displayName": "World Bank WDI Energy Snapshot Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-org-worldbank-api-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

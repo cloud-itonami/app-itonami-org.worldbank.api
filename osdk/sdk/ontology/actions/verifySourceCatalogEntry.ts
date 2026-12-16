@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifySourceCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    apiEndpoint: {
-      displayName: 'ApiEndpoint';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    catalogType: {
-      displayName: 'CatalogType';
+    catalogSection: {
+      displayName: 'CatalogSection';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,32 +47,44 @@ export namespace verifySourceCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    filePath: {
-      displayName: 'FilePath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ingestedAt: {
-      displayName: 'IngestedAt';
+    indicatorCode: {
+      displayName: 'IndicatorCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
     observationYear: {
       displayName: 'ObservationYear';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    sha256Checksum: {
-      displayName: 'Sha256Checksum';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,15 +101,21 @@ export namespace verifySourceCatalogEntry {
       nullable: false;
       type: 'string';
     };
+    verifiedAt: {
+      displayName: 'VerifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
   };
 
   /**
-   * Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.
+   * Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.
    */
   export interface Params {
-    readonly apiEndpoint?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly catalogType: ActionParam.PrimitiveType<'string'>;
+    readonly catalogSection?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +125,31 @@ export namespace verifySourceCatalogEntry {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filePath: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly indicatorCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationYear?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sha256Checksum: ActionParam.PrimitiveType<'string'>;
+    readonly observationYear: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.
+     * Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifySourceCatalogEntry.Params,
@@ -140,30 +164,33 @@ export namespace verifySourceCatalogEntry {
 }
 
 /**
- * Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.
+ * Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [apiEndpoint]
- * @param {ActionParam.PrimitiveType<"string">} catalogType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [catalogSection]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} filePath
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
- * @param {ActionParam.PrimitiveType<"integer">} [observationYear]
- * @param {ActionParam.PrimitiveType<"string">} sha256Checksum
+ * @param {ActionParam.PrimitiveType<"string">} indicatorCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"integer">} observationYear
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sha256Digest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} [verifiedAt]
  */
 export interface verifySourceCatalogEntry extends ActionDefinition<verifySourceCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifySourceCatalogEntry';
-    description: 'Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.';
+    description: 'Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.';
     displayName: 'Verify Source Catalog Entry';
     modifiedEntities: {
       SourceCatalogEntry: {

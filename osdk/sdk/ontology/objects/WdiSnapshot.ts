@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
+import type { WdiIndicator } from './WdiIndicator.js';
 import type { YataverseReceipt } from './YataverseReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,21 +18,25 @@ import type {
 
 export namespace WdiSnapshot {
   export type PropertyKeys =
-    | 'countryCount'
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDiffFile'
-    | 'responseStatus'
+    | 'indicatorCode'
+    | 'isVerified'
+    | 'observationYear'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'snapshotDate'
-    | 'snapshotYear'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalogEntry: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly indicator: $SingleLinkAccessor<WdiIndicator>;
     readonly receipts: YataverseReceipt.ObjectSet;
   }
 
@@ -40,9 +44,15 @@ export namespace WdiSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'CountryCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly countryCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +86,45 @@ export namespace WdiSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'IsDiffFile'
+     *   display name: 'IndicatorCode'
      */
-    readonly isDiffFile: $PropType['boolean'] | undefined;
+    readonly indicatorCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseStatus'
+     *   display name: 'IsVerified'
      */
-    readonly responseStatus: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObservationYear'
+     */
+    readonly observationYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SnapshotDate'
      */
-    readonly snapshotDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SnapshotYear'
-     */
-    readonly snapshotYear: $PropType['integer'] | undefined;
+    readonly snapshotDate: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface WdiSnapshot extends $ObjectTypeDefinition {
     strictProps: WdiSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WdiSnapshot';
-    description: 'A single-year snapshot file stored under raw/wdi/ containing API response data for one indicator.';
+    description: 'A single-year WDI data snapshot captured from the World Bank API for a specific indicator and year.';
     displayName: 'WDI Snapshot';
     icon: {
       type: 'blueprint';
@@ -148,13 +176,13 @@ export interface WdiSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalogEntry: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      indicator: $ObjectMetadata.Link<WdiIndicator, false>;
       receipts: $ObjectMetadata.Link<YataverseReceipt, true>;
     };
     pluralDisplayName: '';
@@ -164,9 +192,15 @@ export interface WdiSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CountryCount'
+       *   display name: 'CanonicalTargetId'
        */
-      countryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +234,45 @@ export interface WdiSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDiffFile'
+       *   display name: 'IndicatorCode'
        */
-      isDiffFile: $PropertyDef<'boolean', 'nullable', 'single'>;
+      indicatorCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseStatus'
+       *   display name: 'IsVerified'
        */
-      responseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObservationYear'
+       */
+      observationYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SnapshotDate'
        */
-      snapshotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SnapshotYear'
-       */
-      snapshotYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      snapshotDate: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

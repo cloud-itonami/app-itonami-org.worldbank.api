@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WdiIndicator } from './WdiIndicator.js';
-import type { WdiSnapshot } from './WdiSnapshot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +17,40 @@ import type {
 
 export namespace SourceCatalogEntry {
   export type PropertyKeys =
-    | 'apiEndpoint'
-    | 'catalogType'
+    | 'canonicalTargetId'
+    | 'catalogSection'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filePath'
     | 'governanceStatus'
-    | 'ingestedAt'
+    | 'indicatorCode'
+    | 'isVerified'
     | 'observationYear'
-    | 'sha256Checksum'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly indicator: $SingleLinkAccessor<WdiIndicator>;
-    readonly snapshots: WdiSnapshot.ObjectSet;
+    readonly referencedIndicators: WdiIndicator.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApiEndpoint'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly apiEndpoint: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CatalogType'
+     *   display name: 'CatalogSection'
      */
-    readonly catalogType: $PropType['string'] | undefined;
+    readonly catalogSection: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +78,21 @@ export namespace SourceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'FilePath'
-     */
-    readonly filePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IngestedAt'
+     *   display name: 'IndicatorCode'
      */
-    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    readonly indicatorCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +102,21 @@ export namespace SourceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Sha256Checksum'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sha256Checksum: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +129,12 @@ export namespace SourceCatalogEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +165,7 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     strictProps: SourceCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceCatalogEntry';
-    description: 'A row in raw/source-catalog.edn recording indicator code, observation year, and SHA-256 checksum for a stored file.';
+    description: 'A row in raw/source-catalog.edn recording indicator codes, observation years, and SHA-256 digests for provenance tracking.';
     displayName: 'Source Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -155,14 +174,13 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      indicator: $ObjectMetadata.Link<WdiIndicator, false>;
-      snapshots: $ObjectMetadata.Link<WdiSnapshot, true>;
+      referencedIndicators: $ObjectMetadata.Link<WdiIndicator, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +189,15 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApiEndpoint'
+       *   display name: 'CanonicalTargetId'
        */
-      apiEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CatalogType'
+       *   display name: 'CatalogSection'
        */
-      catalogType: $PropertyDef<'string', 'nullable', 'single'>;
+      catalogSection: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +225,21 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilePath'
-       */
-      filePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IngestedAt'
+       *   display name: 'IndicatorCode'
        */
-      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      indicatorCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +249,21 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Sha256Checksum'
+       *   display name: 'OntologyVerificationState'
        */
-      sha256Checksum: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +276,12 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.SourceCatalogEntry';
     status: 'ACTIVE';
