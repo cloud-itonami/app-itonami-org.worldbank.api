@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestWdiSnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    countryCount: {
-      displayName: 'CountryCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,14 +53,38 @@ export namespace ingestWdiSnapshot {
       nullable: false;
       type: 'string';
     };
-    isDiffFile: {
-      displayName: 'IsDiffFile';
+    indicatorCode: {
+      displayName: 'IndicatorCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    responseStatus: {
-      displayName: 'ResponseStatus';
+    observationYear: {
+      displayName: 'ObservationYear';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -63,13 +93,7 @@ export namespace ingestWdiSnapshot {
       displayName: 'SnapshotDate';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    snapshotYear: {
-      displayName: 'SnapshotYear';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,12 @@ export namespace ingestWdiSnapshot {
   };
 
   /**
-   * Record a new single-year WDI snapshot file and link it to its catalog entry.
+   * Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.
    */
   export interface Params {
-    readonly countryCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +127,19 @@ export namespace ingestWdiSnapshot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDiffFile?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly indicatorCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly responseStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly snapshotDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly observationYear: ActionParam.PrimitiveType<'integer'>;
 
-    readonly snapshotYear: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly snapshotDate: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace ingestWdiSnapshot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new single-year WDI snapshot file and link it to its catalog entry.
+     * Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestWdiSnapshot.Params,
@@ -132,29 +164,33 @@ export namespace ingestWdiSnapshot {
 }
 
 /**
- * Record a new single-year WDI snapshot file and link it to its catalog entry.
+ * Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} countryCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDiffFile]
- * @param {ActionParam.PrimitiveType<"string">} [responseStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} snapshotDate
- * @param {ActionParam.PrimitiveType<"integer">} snapshotYear
+ * @param {ActionParam.PrimitiveType<"string">} indicatorCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"integer">} observationYear
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sha256Digest]
+ * @param {ActionParam.PrimitiveType<"string">} snapshotDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestWdiSnapshot extends ActionDefinition<ingestWdiSnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestWdiSnapshot';
-    description: 'Record a new single-year WDI snapshot file and link it to its catalog entry.';
+    description: 'Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.';
     displayName: 'Ingest WDI Snapshot';
     modifiedEntities: {
       WdiSnapshot: {

@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.worldbankwdiindicatorregistry.ontology
+(ontology cloud.itonami.wdienergysnapshot.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-org.worldbank.api")
-  (:iri-base "https://itonami.cloud/ns/worldbank-wdi-indicator-registry#")
+  (:iri-base "https://itonami.cloud/ns/wdi-energy-snapshot#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :worldbank-wdi-indicator-registry/WdiIndicator
+  (class :wdi-energy-snapshot/WdiIndicator
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/indicatorCode :worldbank-wdi-indicator-registry/indicatorTitle :worldbank-wdi-indicator-registry/categoryGroup :worldbank-wdi-indicator-registry/unitOfMeasure :worldbank-wdi-indicator-registry/isEnergyRelated :worldbank-wdi-indicator-registry/firstObservationYear])
-    (:invariant "indicatorCode must match pattern [A-Z]{2}'.[A-Z]{2}'.[A-Z]{2}'.[A-Z]{2} and never change after registration.")
-    (:meaning "Ensures each WDI indicator code is unique and immutable once registered."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/indicatorCode :wdi-energy-snapshot/indicatorTitle :wdi-energy-snapshot/catalogEntry :wdi-energy-snapshot/latestAvailableYear :wdi-energy-snapshot/isActive :wdi-energy-snapshot/registeredAt])
+    (:invariant "An indicator code must be unique across all registered WdiIndicator instances and must conform to the WDI code pattern (e.g., EG.ELC.ACCS.ZS")
+    (:meaning "governance"))
 
-  (class :worldbank-wdi-indicator-registry/SourceCatalogEntry
+  (class :wdi-energy-snapshot/WdiSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/catalogType :worldbank-wdi-indicator-registry/filePath :worldbank-wdi-indicator-registry/sha256Checksum :worldbank-wdi-indicator-registry/observationYear :worldbank-wdi-indicator-registry/apiEndpoint :worldbank-wdi-indicator-registry/ingestedAt])
-    (:invariant "sha256Checksum must be a 64-character lowercase hex string and match the file content hash.")
-    (:meaning "Guarantees that every catalog entry has a valid SHA-256 checksum matching its stored file."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/snapshotDate :wdi-energy-snapshot/indicatorCode :wdi-energy-snapshot/observationYear :wdi-energy-snapshot/sha256Digest :wdi-energy-snapshot/isVerified :wdi-energy-snapshot/capturedAt])
+    (:invariant "Every WdiSnapshot must have a sha256Digest that matches the YataverseReceipt content-address, ensuring tamper-evident storage.")
+    (:meaning "provenance"))
 
-  (class :worldbank-wdi-indicator-registry/WdiSnapshot
+  (class :wdi-energy-snapshot/WdiSeriesFile
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/snapshotYear :worldbank-wdi-indicator-registry/snapshotDate :worldbank-wdi-indicator-registry/countryCount :worldbank-wdi-indicator-registry/isDiffFile :worldbank-wdi-indicator-registry/responseStatus])
-    (:invariant "snapshotYear must be >= firstObservationYear and <= latestObservationYear of the linked WdiIndicator.")
-    (:meaning "Enforces that snapshot years fall within the indicator's observation range."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/fileName :wdi-energy-snapshot/indicatorCode :wdi-energy-snapshot/startYear :wdi-energy-snapshot/endYear :wdi-energy-snapshot/sha256Digest :wdi-energy-snapshot/isPromoted])
+    (:invariant "A SourceCatalogEntry cannot be marked isVerified=true unless its sha256Digest matches the corresponding raw file digest in storage.")
+    (:meaning "admission"))
 
-  (class :worldbank-wdi-indicator-registry/WdiSeriesFile
+  (class :wdi-energy-snapshot/SourceCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/seriesSlug :worldbank-wdi-indicator-registry/startYear :worldbank-wdi-indicator-registry/endYear :worldbank-wdi-indicator-registry/observationCount :worldbank-wdi-indicator-registry/isSinglePage])
-    (:invariant "Every WdiSnapshot must have at least one YataverseReceipt with a matching contentHash.")
-    (:meaning "Maintains content-addressable integrity by linking snapshots to their yataverse receipts."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/indicatorCode :wdi-energy-snapshot/observationYear :wdi-energy-snapshot/sha256Digest :wdi-energy-snapshot/catalogSection :wdi-energy-snapshot/isVerified :wdi-energy-snapshot/verifiedAt])
+    (:invariant "A WdiSeriesFile can only be promoted (isPromoted=true) when its startYear and endYear are both within the 2000-2023 range and the file has a")
+    (:meaning "lifecycle"))
 
-  (class :worldbank-wdi-indicator-registry/YataverseReceipt
+  (class :wdi-energy-snapshot/YataverseReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/receiptPath :worldbank-wdi-indicator-registry/sourceFileRef :worldbank-wdi-indicator-registry/contentHash :worldbank-wdi-indicator-registry/storedAt :worldbank-wdi-indicator-registry/isVerified])
-    (:invariant "renewableShareValue + fossilShareValue + nuclearShareValue must sum to <= 100.0 for any single computation.")
-    (:meaning "Ensures energy transition metrics are computed only from verified, linked indicators."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/contentAddress :wdi-energy-snapshot/sourcePath :wdi-energy-snapshot/sha256Digest :wdi-energy-snapshot/isStored :wdi-energy-snapshot/storedAt])
+    (:invariant "An EnergyTransitionMetric with isFinal=true must reference at least two distinct WdiIndicator source indicators and all referenced indicator")
+    (:meaning "derivation"))
 
-  (class :worldbank-wdi-indicator-registry/EnergyTransitionMetric
+  (class :wdi-energy-snapshot/EnergyTransitionMetric
     (:extends [:kotoba/Resource])
-    (:implements [:worldbank-wdi-indicator-registry/DomainGovernedArtifact])
-    (:primary-key :worldbank-wdi-indicator-registry/entityId)
-    (:required [:worldbank-wdi-indicator-registry/entityId :worldbank-wdi-indicator-registry/metricName :worldbank-wdi-indicator-registry/renewableShareValue :worldbank-wdi-indicator-registry/fossilShareValue :worldbank-wdi-indicator-registry/nuclearShareValue :worldbank-wdi-indicator-registry/gdpPerCapitaValue :worldbank-wdi-indicator-registry/computedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wdi-energy-snapshot/entityId)
+    (:required [:wdi-energy-snapshot/entityId :wdi-energy-snapshot/metricName :wdi-energy-snapshot/metricValue :wdi-energy-snapshot/computationDate :wdi-energy-snapshot/sourceIndicators :wdi-energy-snapshot/isFinal :wdi-energy-snapshot/computedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A derived metric tracking energy transition progress across countries using WDI indicators."))
+    (:meaning "A computed metric derived from multiple WDI indicators to assess energy transition progress across countries."))
 
-  (relation :worldbank-wdi-indicator-registry/indicatorHasCatalogEntry
-    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
-    (:to :worldbank-wdi-indicator-registry/SourceCatalogEntry)
-    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+  (relation :wdi-energy-snapshot/indicatorHasSnapshot
+    (:from :wdi-energy-snapshot/WdiIndicator)
+    (:to :wdi-energy-snapshot/WdiSnapshot)
+    (:foreign-key :wdi-energy-snapshot/entityId))
 
-  (relation :worldbank-wdi-indicator-registry/catalogEntryCoversSnapshot
-    (:from :worldbank-wdi-indicator-registry/SourceCatalogEntry)
-    (:to :worldbank-wdi-indicator-registry/WdiSnapshot)
-    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+  (relation :wdi-energy-snapshot/indicatorHasSeriesFile
+    (:from :wdi-energy-snapshot/WdiIndicator)
+    (:to :wdi-energy-snapshot/WdiSeriesFile)
+    (:foreign-key :wdi-energy-snapshot/entityId))
 
-  (relation :worldbank-wdi-indicator-registry/indicatorHasSeriesFile
-    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
-    (:to :worldbank-wdi-indicator-registry/WdiSeriesFile)
-    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+  (relation :wdi-energy-snapshot/catalogEntryReferencesIndicator
+    (:from :wdi-energy-snapshot/SourceCatalogEntry)
+    (:to :wdi-energy-snapshot/WdiIndicator)
+    (:foreign-key :wdi-energy-snapshot/entityId))
 
-  (relation :worldbank-wdi-indicator-registry/snapshotHasYataverseReceipt
-    (:from :worldbank-wdi-indicator-registry/WdiSnapshot)
-    (:to :worldbank-wdi-indicator-registry/YataverseReceipt)
-    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+  (relation :wdi-energy-snapshot/snapshotHasYataverseReceipt
+    (:from :wdi-energy-snapshot/WdiSnapshot)
+    (:to :wdi-energy-snapshot/YataverseReceipt)
+    (:foreign-key :wdi-energy-snapshot/entityId))
 
-  (relation :worldbank-wdi-indicator-registry/indicatorFeedsEnergyMetric
-    (:from :worldbank-wdi-indicator-registry/WdiIndicator)
-    (:to :worldbank-wdi-indicator-registry/EnergyTransitionMetric)
-    (:foreign-key :worldbank-wdi-indicator-registry/entityId))
+  (relation :wdi-energy-snapshot/metricDerivedFromIndicators
+    (:from :wdi-energy-snapshot/EnergyTransitionMetric)
+    (:to :wdi-energy-snapshot/WdiIndicator)
+    (:foreign-key :wdi-energy-snapshot/entityId))
 
-  (action :worldbank-wdi-indicator-registry/register-wdi-indicator
-    (:target :worldbank-wdi-indicator-registry/WdiIndicator)
+  (cross-relation :wdi-energy-snapshot/wdiEnergySnapshotToRepositoryAnchor
+    (:from :wdi-energy-snapshot/WdiIndicator)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :wdi-energy-snapshot/repositoryAnchorId))
+
+  (cross-relation :wdi-energy-snapshot/wdiEnergySnapshotToCanonicalParent
+    (:from :wdi-energy-snapshot/WdiIndicator)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :wdi-energy-snapshot/canonicalTargetId))
+
+  (action :wdi-energy-snapshot/register-wdi-indicator
+    (:target :wdi-energy-snapshot/WdiIndicator)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new WDI indicator code and metadata into the ontology from the source catalog."))
+    (:meaning "Register a new WDI indicator code and metadata into the source catalog for energy-transition tracking."))
 
-  (action :worldbank-wdi-indicator-registry/verify-source-catalog-entry
-    (:target :worldbank-wdi-indicator-registry/SourceCatalogEntry)
+  (action :wdi-energy-snapshot/ingest-wdi-snapshot
+    (:target :wdi-energy-snapshot/WdiSnapshot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file."))
+    (:meaning "Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt."))
 
-  (action :worldbank-wdi-indicator-registry/ingest-wdi-snapshot
-    (:target :worldbank-wdi-indicator-registry/WdiSnapshot)
+  (action :wdi-energy-snapshot/promote-series-file
+    (:target :wdi-energy-snapshot/WdiSeriesFile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a new single-year WDI snapshot file and link it to its catalog entry."))
+    (:meaning "Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification."))
 
-  (action :worldbank-wdi-indicator-registry/promote-series-file
-    (:target :worldbank-wdi-indicator-registry/WdiSeriesFile)
+  (action :wdi-energy-snapshot/verify-source-catalog-entry
+    (:target :wdi-energy-snapshot/SourceCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a time-series file as the canonical multi-year source for an indicator."))
+    (:meaning "Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity."))
 
-  (action :worldbank-wdi-indicator-registry/compute-energy-transition-metric
-    (:target :worldbank-wdi-indicator-registry/EnergyTransitionMetric)
+  (action :wdi-energy-snapshot/compute-energy-transition-metric
+    (:target :wdi-energy-snapshot/EnergyTransitionMetric)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Derive an energy transition metric from linked WDI indicators and snapshot data."))
+    (:meaning "Compute an energy transition metric from linked WDI indicators, producing a final or provisional assessment value."))
 
 )

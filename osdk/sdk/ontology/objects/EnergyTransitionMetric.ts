@@ -17,25 +17,40 @@ import type {
 
 export namespace EnergyTransitionMetric {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'computationDate'
     | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fossilShareValue'
-    | 'gdpPerCapitaValue'
     | 'governanceStatus'
+    | 'isFinal'
     | 'metricName'
-    | 'nuclearShareValue'
-    | 'renewableShareValue'
+    | 'metricValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceIndicators'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly metric: $SingleLinkAccessor<WdiIndicator>;
+    readonly sourceIndicatorsViaMetricDerivedFromIndicators: WdiIndicator.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputationDate'
+     */
+    readonly computationDate: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +84,15 @@ export namespace EnergyTransitionMetric {
     /**
      *   property status: active
      *
-     *   display name: 'FossilShareValue'
-     */
-    readonly fossilShareValue: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GdpPerCapitaValue'
-     */
-    readonly gdpPerCapitaValue: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsFinal'
+     */
+    readonly isFinal: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +102,27 @@ export namespace EnergyTransitionMetric {
     /**
      *   property status: active
      *
-     *   display name: 'NuclearShareValue'
+     *   display name: 'MetricValue'
      */
-    readonly nuclearShareValue: $PropType['double'] | undefined;
+    readonly metricValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenewableShareValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly renewableShareValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceIndicators'
+     */
+    readonly sourceIndicators: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface EnergyTransitionMetric extends $ObjectTypeDefinition {
     strictProps: EnergyTransitionMetric.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EnergyTransitionMetric';
-    description: 'A derived metric tracking energy transition progress across countries using WDI indicators.';
+    description: 'A computed metric derived from multiple WDI indicators to assess energy transition progress across countries.';
     displayName: 'Energy Transition Metric';
     icon: {
       type: 'blueprint';
@@ -153,18 +174,30 @@ export interface EnergyTransitionMetric extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      metric: $ObjectMetadata.Link<WdiIndicator, false>;
+      sourceIndicatorsViaMetricDerivedFromIndicators: $ObjectMetadata.Link<WdiIndicator, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputationDate'
+       */
+      computationDate: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +231,15 @@ export interface EnergyTransitionMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FossilShareValue'
-       */
-      fossilShareValue: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GdpPerCapitaValue'
-       */
-      gdpPerCapitaValue: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsFinal'
+       */
+      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +249,27 @@ export interface EnergyTransitionMetric extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NuclearShareValue'
+       *   display name: 'MetricValue'
        */
-      nuclearShareValue: $PropertyDef<'double', 'nullable', 'single'>;
+      metricValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenewableShareValue'
+       *   display name: 'OntologyVerificationState'
        */
-      renewableShareValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceIndicators'
+       */
+      sourceIndicators: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

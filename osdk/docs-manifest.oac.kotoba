@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-org.worldbank.api
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.wdienergysnapshot.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-org.worldbank.api")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4459)
+    (:md/sha256 "c4a2799dc4a1f4c3324cbc9efb27d43ac2b066321b283f95f7abaf8435dc17f8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "storage/yataverse-receipts/README.md")
+    (:md/role :readme)
+    (:md/bytes 1329)
+    (:md/sha256 "0e7ec78ab05742fc2a106cbc43257423bd85e5a0717bceae3e7a794ed0282e9b"))
+
+)

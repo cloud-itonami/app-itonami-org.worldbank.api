@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-org.worldbank.api under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objWdiIndicator = defineObject({
   apiName: "WdiIndicator",
   displayName: "WDI Indicator",
   pluralDisplayName: "WDI Indicators",
-  description: "A single World Development Indicator tracked by the API, identified by its official indicator code.",
+  description: "A World Bank WDI indicator code and its metadata, registered in the source catalog for energy-transition tracking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,39 +136,17 @@ export const objWdiIndicator = defineObject({
     entityId: str(),
     indicatorCode: str(),
     indicatorTitle: str(),
-    categoryGroup: str(),
-    unitOfMeasure: str(),
-    isEnergyRelated: bool(),
-    firstObservationYear: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSourceCatalogEntry = defineObject({
-  apiName: "SourceCatalogEntry",
-  displayName: "Source Catalog Entry",
-  pluralDisplayName: "Source Catalog Entrys",
-  description: "A row in raw/source-catalog.edn recording indicator code, observation year, and SHA-256 checksum for a stored file.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    catalogType: str(),
-    filePath: str(),
-    sha256Checksum: str(),
-    observationYear: int(),
-    apiEndpoint: str(),
-    ingestedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogEntry: str(),
+    latestAvailableYear: int(),
+    isActive: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,21 +156,25 @@ export const objWdiSnapshot = defineObject({
   apiName: "WdiSnapshot",
   displayName: "WDI Snapshot",
   pluralDisplayName: "WDI Snapshots",
-  description: "A single-year snapshot file stored under raw/wdi/ containing API response data for one indicator.",
+  description: "A single-year WDI data snapshot captured from the World Bank API for a specific indicator and year.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    snapshotYear: int(),
-    snapshotDate: ts(),
-    countryCount: int(),
-    isDiffFile: bool(),
-    responseStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    snapshotDate: str(),
+    indicatorCode: str(),
+    observationYear: int(),
+    sha256Digest: str(),
+    isVerified: bool(),
+    capturedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +184,53 @@ export const objWdiSeriesFile = defineObject({
   apiName: "WdiSeriesFile",
   displayName: "WDI Series File",
   pluralDisplayName: "WDI Series Files",
-  description: "A time-series file under raw/wdi-series/ containing multi-year data for one indicator from 2000 to 2023.",
+  description: "A time-series file covering 2000-2023 for a single WDI indicator, stored in raw/wdi-series/.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    seriesSlug: str(),
+    fileName: str(),
+    indicatorCode: str(),
     startYear: int(),
     endYear: int(),
-    observationCount: int(),
-    isSinglePage: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sha256Digest: str(),
+    isPromoted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSourceCatalogEntry = defineObject({
+  apiName: "SourceCatalogEntry",
+  displayName: "Source Catalog Entry",
+  pluralDisplayName: "Source Catalog Entrys",
+  description: "A row in raw/source-catalog.edn recording indicator codes, observation years, and SHA-256 digests for provenance tracking.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    indicatorCode: str(),
+    observationYear: int(),
+    sha256Digest: str(),
+    catalogSection: str(),
+    isVerified: bool(),
+    verifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +240,24 @@ export const objYataverseReceipt = defineObject({
   apiName: "YataverseReceipt",
   displayName: "Yataverse Receipt",
   pluralDisplayName: "Yataverse Receipts",
-  description: "A receipt stored under storage/yataverse-receipts/ recording content-addressable storage metadata for a dataset file.",
+  description: "A receipt from the Yataverse storage layer confirming content-addressable persistence of a raw file.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    receiptPath: str(),
-    sourceFileRef: str(),
-    contentHash: str(),
+    contentAddress: str(),
+    sourcePath: str(),
+    sha256Digest: str(),
+    isStored: bool(),
     storedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,54 +267,34 @@ export const objEnergyTransitionMetric = defineObject({
   apiName: "EnergyTransitionMetric",
   displayName: "Energy Transition Metric",
   pluralDisplayName: "Energy Transition Metrics",
-  description: "A derived metric tracking energy transition progress across countries using WDI indicators.",
+  description: "A computed metric derived from multiple WDI indicators to assess energy transition progress across countries.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     metricName: str(),
-    renewableShareValue: dbl(),
-    fossilShareValue: dbl(),
-    nuclearShareValue: dbl(),
-    gdpPerCapitaValue: dbl(),
+    metricValue: dbl(),
+    computationDate: str(),
+    sourceIndicators: str(),
+    isFinal: bool(),
     computedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkIndicatorHasCatalogEntry = defineLink({
-  apiName: "indicatorHasCatalogEntry",
+export const linkIndicatorHasSnapshot = defineLink({
+  apiName: "indicatorHasSnapshot",
   one: {
     object: objWdiIndicator,
-    metadata: {
-      apiName: "catalogEntries",
-      displayName: "catalogEntries",
-      pluralDisplayName: "catalogEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSourceCatalogEntry,
-    metadata: {
-      apiName: "indicator",
-      displayName: "indicator",
-      pluralDisplayName: "indicator",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCatalogEntryCoversSnapshot = defineLink({
-  apiName: "catalogEntryCoversSnapshot",
-  one: {
-    object: objSourceCatalogEntry,
     metadata: {
       apiName: "snapshots",
       displayName: "snapshots",
@@ -264,9 +305,9 @@ export const linkCatalogEntryCoversSnapshot = defineLink({
   toMany: {
     object: objWdiSnapshot,
     metadata: {
-      apiName: "catalogEntry",
-      displayName: "catalogEntry",
-      pluralDisplayName: "catalogEntry",
+      apiName: "indicator",
+      displayName: "indicator",
+      pluralDisplayName: "indicator",
       visibility: "NORMAL",
     },
   },
@@ -296,6 +337,29 @@ export const linkIndicatorHasSeriesFile = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkCatalogEntryReferencesIndicator = defineLink({
+  apiName: "catalogEntryReferencesIndicator",
+  one: {
+    object: objSourceCatalogEntry,
+    metadata: {
+      apiName: "referencedIndicators",
+      displayName: "referencedIndicators",
+      pluralDisplayName: "referencedIndicators",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWdiIndicator,
+    metadata: {
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
 export const linkSnapshotHasYataverseReceipt = defineLink({
   apiName: "snapshotHasYataverseReceipt",
   one: {
@@ -319,59 +383,86 @@ export const linkSnapshotHasYataverseReceipt = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIndicatorFeedsEnergyMetric = defineLink({
-  apiName: "indicatorFeedsEnergyMetric",
+export const linkMetricDerivedFromIndicators = defineLink({
+  apiName: "metricDerivedFromIndicators",
   one: {
-    object: objWdiIndicator,
+    object: objEnergyTransitionMetric,
     metadata: {
-      apiName: "contributingIndicators",
-      displayName: "contributingIndicators",
-      pluralDisplayName: "contributingIndicators",
+      apiName: "sourceIndicatorsViaMetricDerivedFromIndicators",
+      displayName: "sourceIndicatorsViaMetricDerivedFromIndicators",
+      pluralDisplayName: "sourceIndicatorsViaMetricDerivedFromIndicators",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEnergyTransitionMetric,
+    object: objWdiIndicator,
     metadata: {
-      apiName: "metric",
-      displayName: "metric",
-      pluralDisplayName: "metric",
+      apiName: "derivedMetrics",
+      displayName: "derivedMetrics",
+      pluralDisplayName: "derivedMetrics",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "wdiEnergySnapshotToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "wdiEnergySnapshotGovernedRecords",
+      displayName: "wdiEnergySnapshotGovernedRecords",
+      pluralDisplayName: "wdiEnergySnapshotGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWdiIndicator,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "wdiEnergySnapshotToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "wdiEnergySnapshotDomainItems",
+      displayName: "wdiEnergySnapshotDomainItems",
+      pluralDisplayName: "wdiEnergySnapshotDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWdiIndicator,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterWdiIndicator = defineCreateObjectAction({
   objectType: objWdiIndicator,
   apiName: "register-wdi-indicator",
   displayName: "Register WDI Indicator",
-  description: "Register a new WDI indicator code and metadata into the ontology from the source catalog.",
+  description: "Register a new WDI indicator code and metadata into the source catalog for energy-transition tracking.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     indicatorCode: reqStr(),
     indicatorTitle: reqStr(),
-    categoryGroup: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifySourceCatalogEntry = defineCreateObjectAction({
-  objectType: objSourceCatalogEntry,
-  apiName: "verify-source-catalog-entry",
-  displayName: "Verify Source Catalog Entry",
-  description: "Recompute SHA-256 checksum and confirm integrity of a catalog entry against stored file.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    catalogType: reqStr(),
-    filePath: reqStr(),
-    sha256Checksum: reqStr(),
+    catalogEntry: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -384,13 +475,13 @@ export const actionIngestWdiSnapshot = defineCreateObjectAction({
   objectType: objWdiSnapshot,
   apiName: "ingest-wdi-snapshot",
   displayName: "Ingest WDI Snapshot",
-  description: "Record a new single-year WDI snapshot file and link it to its catalog entry.",
+  description: "Ingest a single-year WDI data snapshot from api.worldbank.org, computing SHA-256 digest and linking to the Yataverse receipt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    snapshotYear: reqInt(),
-    snapshotDate: reqTs(),
-    countryCount: reqInt(),
+    snapshotDate: reqStr(),
+    indicatorCode: reqStr(),
+    observationYear: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -403,13 +494,32 @@ export const actionPromoteSeriesFile = defineCreateObjectAction({
   objectType: objWdiSeriesFile,
   apiName: "promote-series-file",
   displayName: "Promote Series File",
-  description: "Mark a time-series file as the canonical multi-year source for an indicator.",
+  description: "Promote a time-series file from raw/wdi-series/ into the active source catalog with integrity verification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    seriesSlug: reqStr(),
+    fileName: reqStr(),
+    indicatorCode: reqStr(),
     startYear: reqInt(),
-    endYear: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifySourceCatalogEntry = defineCreateObjectAction({
+  objectType: objSourceCatalogEntry,
+  apiName: "verify-source-catalog-entry",
+  displayName: "Verify Source Catalog Entry",
+  description: "Verify a source catalog entry by recomputing SHA-256 digest against the stored raw file and confirming integrity.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    indicatorCode: reqStr(),
+    observationYear: reqInt(),
+    sha256Digest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -422,13 +532,13 @@ export const actionComputeEnergyTransitionMetric = defineCreateObjectAction({
   objectType: objEnergyTransitionMetric,
   apiName: "compute-energy-transition-metric",
   displayName: "Compute Energy Transition Metric",
-  description: "Derive an energy transition metric from linked WDI indicators and snapshot data.",
+  description: "Compute an energy transition metric from linked WDI indicators, producing a final or provisional assessment value.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     metricName: reqStr(),
-    renewableShareValue: reqDbl(),
-    fossilShareValue: reqDbl(),
+    metricValue: reqDbl(),
+    computationDate: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -17,15 +17,18 @@ import type {
 
 export namespace YataverseReceipt {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'canonicalTargetId'
+    | 'contentAddress'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'receiptPath'
-    | 'sourceFileRef'
+    | 'isStored'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
+    | 'sourcePath'
     | 'storedAt'
     | 'updatedAt'
     | 'validationDigest';
@@ -38,9 +41,15 @@ export namespace YataverseReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentAddress'
+     */
+    readonly contentAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +83,33 @@ export namespace YataverseReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsStored'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isStored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly receiptPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceFileRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceFileRef: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePath'
+     */
+    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface YataverseReceipt extends $ObjectTypeDefinition {
     strictProps: YataverseReceipt.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YataverseReceipt';
-    description: 'A receipt stored under storage/yataverse-receipts/ recording content-addressable storage metadata for a dataset file.';
+    description: 'A receipt from the Yataverse storage layer confirming content-addressable persistence of a raw file.';
     displayName: 'Yataverse Receipt';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface YataverseReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       snapshot: $ObjectMetadata.Link<WdiSnapshot, false>;
@@ -161,9 +182,15 @@ export interface YataverseReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentAddress'
+       */
+      contentAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +224,33 @@ export interface YataverseReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsStored'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isStored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptPath'
+       *   display name: 'OntologyVerificationState'
        */
-      receiptPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceFileRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceFileRef: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePath'
+       */
+      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
